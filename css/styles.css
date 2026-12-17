@@ -5,6 +5,16 @@
     box-sizing: border-box;
 }
 
+/* Variables de color y tipografía */
+:root {
+    --color-principal: brown;
+    --color-acento: black;
+    --color-fondo: #1a1a1a;
+    --color-texto: antiquewhite;
+    --fuente-texto: "Space Mono", monospace;
+    --fuente-titulos: "Space Mono", monospace;
+}
+
 html {
     font-size: 100%;
 }
@@ -19,6 +29,10 @@ p {
     font-weight: normal;
 }
 
+h1, h2, h3 {
+    font-family: var(--fuente-titulos);
+}
+
 /* Listas */
 ul, ol {
     list-style: none;
@@ -26,8 +40,9 @@ ul, ol {
 
 /* Enlaces */
 a {
-    color: inherit;
-    text-decoration: none;
+    color: var(--color-principal);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
 }
 
 /* Imágenes */
@@ -45,41 +60,41 @@ input, button, textarea, select {
 
 /*=============FONDO=============*/
 body {
-    background-color: #1a1a1a;
+    background-color: var(--color-fondo);
     padding: 6em;
-    color:antiquewhite;
-    font-family: "Space Mono", monospace;
+    color:var(--color-texto);
+    font-family: var(--fuente-texto);
 }
 
 
 
 /*=============TIPO LETRA=============*/
 .space-mono-regular {
-  font-family: "Space Mono", monospace;
+  font-family: var(--fuente-texto);
   font-weight: 400;
   font-style: normal;
 }
 
 .space-mono-bold {
-  font-family: "Space Mono", monospace;
+  font-family: var(--fuente-texto);
   font-weight: 700;
   font-style: normal;
 }
 
 .space-mono-regular-italic {
-  font-family: "Space Mono", monospace;
+  font-family: var(--fuente-texto);
   font-weight: 400;
   font-style: italic;
 }
 
 .space-mono-bold-italic {
-  font-family: "Space Mono", monospace;
+  font-family: var(--fuente-texto);
   font-weight: 700;
   font-style: italic;
 }
 
 .letra-marron {
-    color: brown;
+    color: var(--color-principal);
 }
 
 .cursiva {
@@ -102,6 +117,7 @@ body {
 
 .titulo .flecha,
 .titulo h1 {
+    font-family: var(--fuente-titulos);
     font-size: 4em;
     line-height: 1.2;
     margin: 0;
@@ -118,10 +134,11 @@ body {
 }
 
 .flecha {
-    color: brown;
+    color: var(--color-principal);
 }
 
 .subtitulo {
+    font-family: var(--fuente-titulos);
     font-size: 2em;
     line-height: 1.2;
     margin: 0;
@@ -156,16 +173,16 @@ body {
     left: 0;
     width: 100%;
     z-index: 100;
-    background-color: black;
-    border-top: 5px solid brown;
+    background-color: var(--color-acento);
+    border-top: 5px solid var(--color-principal);
     padding: 1em 6em;
 }
 
 
 /*====PROYECTOS====*/
 .marco {
-    border: 5px solid brown;
-    background-color: black;
+    border: 5px solid var(--color-principal);
+    background-color: var(--color-acento);
     padding: 2em;          /* espacio interior */
 }
 
@@ -195,7 +212,7 @@ html {
 }
 
 .indice a {
-    color: brown;
+    color: var(--color-principal);
     font-style: italic;
 }
 
@@ -218,7 +235,7 @@ html {
     margin-top: 1em;
     text-align: right;
     font-size: 1.5em;
-    color: brown;
+    color: var(--color-principal);
 }
 
 /*====CURRÍCULUM====*/
@@ -238,11 +255,11 @@ html {
 .tabla-datos td {
     padding: 0.6em 1em;
     vertical-align: top;
-    border-bottom: 1px solid brown;
+    border-bottom: 1px solid var(--color-principal);
 }
 
 .tabla-datos th {
-    color: brown;
+    color: var(--color-principal);
     font-weight: 700;
     border-bottom-width: 3px;
 }
@@ -252,7 +269,7 @@ html {
 }
 
 .tabla-datos tbody tr:hover {
-    background-color: #1a1a1a;
+    background-color: var(--color-fondo);
 }
 
 /* El caption se oculta visualmente pero lo leen los lectores de pantalla */
@@ -272,16 +289,17 @@ html {
 .boton-descarga {
     display: inline-block;
     padding: 0.6em 1.2em;
-    border: 3px solid brown;
-    background-color: black;
-    color: brown;
+    border: 3px solid var(--color-principal);
+    background-color: var(--color-acento);
+    color: var(--color-principal);
+    text-decoration: none;
     font-weight: 700;
 }
 
 .boton-descarga:hover,
 .boton-descarga:focus-visible {
-    background-color: brown;
-    color: black;
+    background-color: var(--color-principal);
+    color: var(--color-acento);
 }
 
 /*====CONTACTO====*/
@@ -292,8 +310,9 @@ html {
     left: 1em;
     z-index: 200;
     padding: 1em;
-    background-color: brown;
-    color: black;
+    background-color: var(--color-principal);
+    color: var(--color-acento);
+    text-decoration: none;
 }
 
 .saltar-contenido:focus {
@@ -306,13 +325,13 @@ html {
 }
 
 .formulario-contacto fieldset {
-    border: 2px solid brown;
+    border: 2px solid var(--color-principal);
     padding: 1.5em;
     margin-bottom: 1.5em;
 }
 
 .formulario-contacto legend {
-    color: brown;
+    color: var(--color-principal);
     padding: 0 0.5em;
     font-weight: 700;
 }
@@ -328,15 +347,15 @@ html {
 .formulario-contacto select,
 .formulario-contacto textarea {
     padding: 0.7em;
-    border: 2px solid brown;
-    background-color: #1a1a1a;
-    color: antiquewhite;
+    border: 2px solid var(--color-principal);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
 }
 
 .formulario-contacto input:focus,
 .formulario-contacto select:focus,
 .formulario-contacto textarea:focus {
-    outline: 2px solid antiquewhite;
+    outline: 2px solid var(--color-texto);
 }
 
 .formulario-contacto textarea {
@@ -351,7 +370,7 @@ html {
 
 .opciones-radio input,
 .campo-privacidad input {
-    accent-color: brown;
+    accent-color: var(--color-principal);
 }
 
 .campo-privacidad {
@@ -366,17 +385,17 @@ html {
 
 .acciones-formulario button {
     padding: 0.7em 1.2em;
-    border: 3px solid brown;
-    background-color: black;
-    color: brown;
+    border: 3px solid var(--color-principal);
+    background-color: var(--color-acento);
+    color: var(--color-principal);
     font-weight: 700;
     cursor: pointer;
 }
 
 .acciones-formulario button:hover,
 .acciones-formulario button:focus-visible {
-    background-color: brown;
-    color: black;
+    background-color: var(--color-principal);
+    color: var(--color-acento);
 }
 
 .informacion-contacto {
@@ -385,7 +404,7 @@ html {
 }
 
 .informacion-contacto h3 {
-    color: brown;
+    color: var(--color-principal);
     margin-bottom: 1em;
 }
 
@@ -394,7 +413,7 @@ html {
 }
 
 .informacion-contacto a {
-    color: brown;
+    color: var(--color-principal);
 }
 
 .informacion-contacto a:hover {
@@ -405,9 +424,9 @@ html {
     display: flex;
     justify-content: space-between;
     padding: 1.5em 0;
-    border-top: 3px solid brown;
+    border-top: 3px solid var(--color-principal);
 }
 
 .pie-contacto a {
-    color: brown;
+    color: var(--color-principal);
 }
